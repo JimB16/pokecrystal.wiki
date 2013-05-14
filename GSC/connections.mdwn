@@ -36,7 +36,7 @@ Here's a handy cheat sheet for common addresses used when making connections. No
 <tr><td><b>block location</b></td><td><b>full expression</b></td><td><b>simplified</b></td></tr>
 <tr><td>top left block of top left 3x3</td><td>$c800</td><td>$c800</td></tr>
 <tr><td>top left block of top 3xw</td><td>$c800 + 3</td><td>$c800 + 3</td></tr>
-otr><td>top left block of top right 3x3</td><td>$c800 + 3 + w</td><td>$c800 + w + 3</td></tr>
+<tr><td>top left block of top right 3x3</td><td>$c800 + 3 + w</td><td>$c800 + w + 3</td></tr>
 <tr><td>middle-row leftmost-column block of top left 3x3</td><td>$c800 + 3 + w + 3</td><td>$c800 + w + 6</td></tr>
 <tr><td>middle-row leftmost-column block of top 3xw</td><td>$c800 + 3 + w + 3 + 3</td><td>$c800 + w + 9</td></tr>
 <tr><td>middle-row leftmost-column block of top right 3x3</td><td>$c800 + 3 + w + 3 + 3 + w</td><td>$c800 + (w * 2) + 9</td></tr>
