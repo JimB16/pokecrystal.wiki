@@ -13,7 +13,7 @@
 
 # diagram
 
-<img src="blockdata.png" />
+<img src="/GSC/blockdata.png" />
 
 (it's from <a href="https://sites.google.com/site/tauwasser/blockdata.png">tauwasser</a>)
 
