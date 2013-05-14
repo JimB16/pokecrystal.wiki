@@ -1,0 +1,66 @@
+
+# definitions
+
+*strip pointer* is blockdata in ROM, the address of the blockdata of the new map.
+
+*strip destination* is where the strip gets drawn on the current map. The strip destination for a given connection will point to the location in the $c800 map to start drawing the connection strip.
+
+*connection strip length* is the height of the strip in east/west connections, and the width of the strip in north/south connections.
+
+*window* is the block that is supposed to be at the top-left of the screen. For east and south connections, window is the tile where the map (that you just left) starts. When you walk into the new map, apparently it uses the map you just left as a reference to draw the other tiles.
+
+*x offset* is because the engine needs to know where the player is on the new map, so if the player's last x value on the previous map is different from what the x value should be on the next (connecting) map, then x offset needs to be set. If the x location is the same, then x doesn't need to be set (but there's also a y offset which is exactly the same, except for the other dimension).
+
+# diagram
+
+<img src="blockdata.png" />
+
+(it's from <a href="https://sites.google.com/site/tauwasser/blockdata.png">tauwasser</a>)
+
+# blockdata addresses
+
+Here's a handy cheat sheet for common addresses used when making connections. Note that there is a 3 block border around the current map at all times.
+
+* top left block of top left 3x3 is $c800
+* top left block of top 3xw is $c800 + 3
+* top left block of top right 3x3 is $c800 + 3 + w
+* middle left block of top left 3x3 is $c800 + 3 + w + 3
+* middle left block of top 3xw is $c800 + 3 + w + 3 + 3
+* middle left block of top right 3x3 is $c800 + 3 + w + 3 + 3 + w
+* bottom left block of top left 3x3 is $c800 + 3 + w + 3 + 3 + w + 3
+* bottom left block of top 3xw is $c800 + 3 + w + 3 + 3 + w + 3 + 3
+* bottom left block of top right 3x3 is $c800 + 3 + w + 3 + 3 + w + 3 + 3 + w
+* top left block of left hx3 is $c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3
+
+<table>
+<tr><td><b>block location</b></td><td><b>full expression</b></td><td><b>simplified</b></td></tr>
+<tr><td>top left block of top left 3x3</td><td>$c800</td><td>$c800</td></tr>
+<tr><td>top left block of top 3xw</td><td>$c800 + 3</td><td>$c800 + 3</td></tr>
+otr><td>top left block of top right 3x3</td><td>$c800 + 3 + w</td><td>$c800 + w + 3</td></tr>
+<tr><td>middle-row leftmost-column block of top left 3x3</td><td>$c800 + 3 + w + 3</td><td>$c800 + w + 6</td></tr>
+<tr><td>middle-row leftmost-column block of top 3xw</td><td>$c800 + 3 + w + 3 + 3</td><td>$c800 + w + 9</td></tr>
+<tr><td>middle-row leftmost-column block of top right 3x3</td><td>$c800 + 3 + w + 3 + 3 + w</td><td>$c800 + (w * 2) + 9</td></tr>
+<tr><td>bottom left block of top left 3x3</td><td>$c800 + 3 + w + 3 + 3 + w + 3</td><td>$c800 + (w * 2) + 12</td></tr>
+<tr><td>bottom left block of top 3xw</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3</td><td>$c800 + (w * 2) + 15</td></tr>
+<tr><td>bottom left block of top right 3x3</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w</td><td>$c800 + (w * 3) + 15</td></tr>
+<tr><td>top left block of left hx3</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3</td><td>$c800 + (w * 3) + 18</td></tr>
+
+<tr><td>top left block of hxw (current map)</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3 + 3</td><td>$c800 + (w * 3) + 21</td></tr>
+<tr><td>top left block of right hx3</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3 + 3 + w</td><td>$c800 + (w * 4) + 21</td></tr>
+<tr><td>bottom left block of left hx3</td><td>...</td><td>$c800 + (w * 3) + (w * (h - 1)) + (2 * (h * 3))</td></tr>
+
+<tr><td>bottom left of bottom left 3x3</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 3 - w - 3</td><td>...</td></tr>
+<tr><td>bottom left of bottom 3xw</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 3 - w</td><td>...</td></tr>
+<tr><td>bottom left of bottom right 3x3</td><td>...</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 3</td></tr>
+<tr><td>bottom right block</td><td>...</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 1</td></tr>
+</table>
+
+# 20x20 map simplifications
+
+For all 20x20 maps:
+
+* north connection strip is at top left of the top 3xw
+* west connection strip is at top left of left hx3
+* east connection strip is at top left of right hx3
+* south connection strip is at top left of bottom 3x
+
