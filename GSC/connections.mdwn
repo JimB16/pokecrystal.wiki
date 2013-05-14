@@ -47,7 +47,7 @@ Here's a handy cheat sheet for common addresses used when making connections. No
 
 <tr><td>top left block of hxw (current map)</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3 + 3</td><td>$c800 + (w * 3) + 21</td></tr>
 <tr><td>top left block of right hx3</td><td>$c800 + 3 + w + 3 + 3 + w + 3 + 3 + w + 3 + 3 + w</td><td>$c800 + (w * 4) + 21</td></tr>
-<tr><td>bottom left block of left hx3</td><td>...</td><td>$c800 + (w * 3) + (w * (h - 1)) + (2 * (h * 3))</td></tr>
+<tr><td>bottom left block of left hx3</td><td>...</td><td>$c800 + (w * 3) + (w * (h - 1)) + (2 * (h * 3)) + 15</td></tr>
 
 <tr><td>bottom left of bottom left 3x3</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 3 - w - 3</td><td>...</td></tr>
 <tr><td>bottom left of bottom 3xw</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 3 - w</td><td>...</td></tr>
