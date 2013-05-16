@@ -55,7 +55,7 @@ Here's a handy cheat sheet for common addresses used when making connections. No
 <tr><td>bottom right block</td><td>...</td><td>$c800 + (2 * (3 * w)) + (2 * (3 * h)) + (w * h) + 36 - 1</td></tr>
 </table>
 
-
+<div id="20x20" />
 # 20x20 map simplifications
 
 Flush 20x20 maps can be connected to achieve a seamless overworld.
@@ -99,5 +99,5 @@ Take caution to make applicable corners use the same blocks as the opposite diag
     db EXAMPLE_HEIGHT ; strip length
     db EXAMPLE_WIDTH ; connected map width
     db 0, 0 ; y, x offset
-    dw OverworldMap + EXAMPLE_WIDTH + 6 + 1 
+    dw OverworldMap + EXAMPLE_WIDTH + 6 + 1
 
