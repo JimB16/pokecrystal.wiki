@@ -247,7 +247,7 @@ Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/
 	byte              (db: SingleByteParam)
 
 4B: 3writetext
-	text_pointer      (db: PointerLabelBeforeBank)
+	text_pointer      (dbw: PointerLabelBeforeBank)
 
 4C: 2writetext
 	text_pointer      (dw: RawTextPointerLabelParam)
@@ -267,7 +267,7 @@ Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/
 	text_pointer      (dw: RawTextPointerLabelParam)
 
 52: 3jumptext
-	text_pointer      (db: PointerLabelBeforeBank)
+	text_pointer      (dbw: PointerLabelBeforeBank)
 
 53: jumptext
 	text_pointer      (dw: RawTextPointerLabelParam)
@@ -425,7 +425,7 @@ Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/
 88: specialsound
 
 89: passtoengine
-	data_pointer      (db: PointerLabelBeforeBank)
+	data_pointer      (dbw: PointerLabelBeforeBank)
 
 8A: newloadmap
 	which_method      (db: SingleByteParam)
