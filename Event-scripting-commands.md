@@ -1,5 +1,7 @@
 Commands are derived from the pksv command set.
 
+Currently defined in [**extras/pokemontools/crystal.py**](../extras/pokemontools/crystal.py) as **pksv_crystal_more**.
+
 ```
 00: 2call
 	pointer           (dw: ScriptPointerLabelParam)
