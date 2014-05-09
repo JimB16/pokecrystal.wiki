@@ -2,7 +2,9 @@ Commands are derived from the pksv command set.
 
 Currently defined in [**extras/pokemontools/crystal.py**](https://github.com/kanzure/pokemon-reverse-engineering-tools/blob/master/pokemontools/crystal.py) as **pksv_crystal_more**.
 
-Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/scriptingcodes_eng.htm) for detailed descriptions of commands. Code at [**engine/scripting.asm**](../../blob/master/engine/scripting.asm).
+Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/scriptingcodes_eng.htm) for detailed descriptions of commands.
+
+Code at [**engine/scripting.asm**](../../blob/master/engine/scripting.asm).
 
 ```
 00: 2call
