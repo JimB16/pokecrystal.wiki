@@ -1,6 +1,6 @@
 Commands are derived from the pksv command set.
 
-Currently defined in [**extras/pokemontools/crystal.py**](../extras/pokemontools/crystal.py) as **pksv_crystal_more**.
+Currently defined in [**extras/pokemontools/crystal.py**](https://github.com/kanzure/pokemon-reverse-engineering-tools/blob/master/pokemontools/crystal.py) as **pksv_crystal_more**.
 
 Also see the [**Gold/Silver scripting compendium**](http://hax.iimarck.us/files/scriptingcodes_eng.htm) for detailed descriptions of commands.
 
