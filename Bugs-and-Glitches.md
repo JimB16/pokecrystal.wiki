@@ -3,7 +3,7 @@ http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II
 
 
 ###Belly Drum effect error
-**[battle/effect_commands.asm (BattleCommand95, 10158-10163)](../../blob/master/battle/effect_commands.asm#L10158-10163)**
+**[battle/effect_commands.asm (BattleCommand95, 10158-10163)](../blob/master/battle/effect_commands.asm#L10158-10163)**
 ```asm
 BattleCommand95: ; 37c1a
 ; bellydrum
@@ -14,7 +14,7 @@ BattleCommand95: ; 37c1a
 ```
 
 ###Catch rate errors
-**[items/item_effects.asm (MasterBall/UltraBall/GreatBall/PokeBall/HeavyBall/LevelBall//LureBall/FastBall/FriendBall/MoonBall/LoveBall/ParkBall, 336-340)](../../blob/master/items/item_effects.asm#L336-340)**
+**[items/item_effects.asm (MasterBall/UltraBall/GreatBall/PokeBall/HeavyBall/LevelBall//LureBall/FastBall/FriendBall/MoonBall/LoveBall/ParkBall, 336-340)](../blob/master/items/item_effects.asm#L336-340)**
 ```asm
 .statuscheck
 ; This routine is buggy. It was intended that SLP and FRZ provide a higher
@@ -23,7 +23,7 @@ BattleCommand95: ; 37c1a
 ; benefit.
 ```
 
-**[items/item_effects.asm (MoonBallMultiplier, 916-919)](../../blob/master/items/item_effects.asm#L916-919)**
+**[items/item_effects.asm (MoonBallMultiplier, 916-919)](../blob/master/items/item_effects.asm#L916-919)**
 ```asm
 MoonBallMultiplier:
 ; This function is buggy.
@@ -31,7 +31,7 @@ MoonBallMultiplier:
 ; Reality: no boost
 ```
 
-**[items/item_effects.asm (LoveBallMultiplier, 967-970)](../../blob/master/items/item_effects.asm#L967-970)**
+**[items/item_effects.asm (LoveBallMultiplier, 967-970)](../blob/master/items/item_effects.asm#L967-970)**
 ```asm
 LoveBallMultiplier:
 ; This function is buggy.
@@ -39,7 +39,7 @@ LoveBallMultiplier:
 ; Reality: multiply catch rate by 8 if mons are of same species, same sex
 ```
 
-**[items/item_effects.asm (FastBallMultiplier, 1032-1037)](../../blob/master/items/item_effects.asm#L11032-1037)**
+**[items/item_effects.asm (FastBallMultiplier, 1032-1037)](../blob/master/items/item_effects.asm#L11032-1037)**
 ```asm
 FastBallMultiplier:
 ; This function is buggy.
