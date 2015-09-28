@@ -1,4 +1,4 @@
-http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II#Catch_rate_errors  
+http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II  
 
 `engine/events.asm (TryObjectEvent, 623-629)`:
 ```asm
