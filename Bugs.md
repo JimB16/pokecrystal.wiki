@@ -1,3 +1,5 @@
+http://bulbapedia.bulbagarden.net/wiki/List_of_glitches_in_Generation_II#Catch_rate_errors  
+
 `engine/events.asm (TryObjectEvent, 623-629)`:
 ```asm
 ; Bug: If IsInArray returns nc, data at bc will be executed as code.
