@@ -39,7 +39,7 @@ LoveBallMultiplier:
 ; Reality: multiply catch rate by 8 if mons are of same species, same sex
 ```
 
-**[items/item_effects.asm (FastBallMultiplier, 1032-1037)](../blob/master/items/item_effects.asm#L11032-1037)**
+**[items/item_effects.asm (FastBallMultiplier, 1032-1037)](../blob/master/items/item_effects.asm#L1032-1037)**
 ```asm
 FastBallMultiplier:
 ; This function is buggy.
