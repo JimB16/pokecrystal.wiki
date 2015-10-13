@@ -20,11 +20,11 @@ Sets the tempo of all channels to the chosen value
 \2: Envelope Direction (0=Decrease, 1=Increase)  
 \3: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
 * usage:  
-  * volume $a, $0, $7
+  * volenvelope $a, $0, $7
     * following notes start with volume=$a and slowly fade out  
-  * volume $2, $1, $4
+  * volenvelope $2, $1, $4
     * following notes start with volume=$2 and get louder a bit faster than in the previous example  
-  * volume $a, $0, $0
+  * volenvelope $a, $0, $0
     * following notes have volume=$a without fading  
   
 parameter is directly written in hardware register NRX2 of the corresponding channel  
@@ -60,10 +60,30 @@ which later loads 'SoundInput' into NR10
     * 101: 39.1 ms (5/128Hz)
     * 110: 46.9 ms (6/128Hz)
     * 111: 54.7 ms (7/128Hz)
-    The change of frequency (NR13,NR14) at each shift is calculated by
-    the following formula where X(0) is initial freq & X(t-1) is last freq:
-    X(t) = X(t-1) +/- X(t-1)/2^n
-
+    The change of frequency (NR13,NR14) at each shift is calculated by 
+    the following formula where X(0) is initial freq & X(t-1) is last freq:  
+    X(t) = X(t-1) +/- X(t-1)/2^n  
+  
+# $de: unknownmusic0xde (or dutycycle)  
+\1: Wave pattern duty setting 1 (0-3)  
+\2: Wave pattern duty setting 2 (0-3)  
+\3: Wave pattern duty setting 3 (0-3)  
+\4: Wave pattern duty setting 4 (0-3)  
+* usage:  
+  * dutycycle 0, 1, 2, 3  
+  
+Rotates through 4 Settings of Wave Duty every frame.  
+Begins with Bits 0-1, then 2-3, 4-5, 6-7.
+Only used for cries and sound effects.
+  
+    FF11 - NR11 - Channel 1 Sound length/Wave pattern duty (R/W)
+    * Bit 7-6 - Wave Pattern Duty (Read/Write)
+    Wave Duty:
+    00: 12.5% ( _-------_-------_------- )
+    01: 25%   ( __------__------__------ )
+    10: 50%   ( ____----____----____---- ) (normal)
+    11: 75%   ( ______--______--______-- )
+  
 # $e5: volume  
 \1: SO2 output level (volume)  (0-7)  
 \2: SO1 output level (volume)  (0-7)  
@@ -82,11 +102,11 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
   
-# $e9: globaltempo  
+# $e9: globaltempo (or addtempo)  
 \1: signed 16bit-number (-2^8 - (2^8-1))  
 * usage:  
-  * globaltempo 20  
-  * globaltempo -30  
+  * addtempo 20  
+  * addtempo -30  
   
 Sets global tempo to current channel tempo +- parameter.  
   
