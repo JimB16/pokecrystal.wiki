@@ -1,21 +1,21 @@
 This site should/will describe all commands that are used by the Sound Engine of Pokemon Crystal (and in the future Pokemon Red). This is the result of revising the Code for the Sound Engine. While I'm working on it the name of the commands and their number of parametes may not match with the macros currently used in Pokecrystal.  
 It should also be a place to suggest some good names for the commands (which stand in the headline of the commands).
   
-# $d0 - $d7: octave  
+# $d0 - $d7: octave byte  
 \1: number of the chosen octave (1-8)  
 * usage:  
   * octave 2  
   
 Sets the octave for the folloing notes  
   
-# $da: tempo  
+# $da: tempo word  
 \1: number (0 - (2^16-1))  
 * usage:  
   * tempo 140  
   
 Sets the tempo of all channels to the chosen value  
   
-# $dc: intensity (or volenvelope)  
+# $dc: intensity byte (or volenvelope)  
 \1: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \2: Envelope Direction (0=Decrease, 1=Increase)  
 \3: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
@@ -35,7 +35,7 @@ parameter is directly written in hardware register NRX2 of the corresponding cha
     * Bit 2-0 - Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
     Length of 1 step = n*(1/64) seconds  
   
-# $dd: soundinput (or sweep)  
+# $dd: soundinput byte (or sweep)  
 \1: Sweep Time (0-7)  
 \2: Sweep Direction (0=Increase, 1=Decrease)  
 \3: Number of sweep shift (n: 0-7)
@@ -64,7 +64,7 @@ which later loads 'SoundInput' into NR10
     the following formula where X(0) is initial freq & X(t-1) is last freq:  
     X(t) = X(t-1) +/- X(t-1)/2^n  
   
-# $de: unknownmusic0xde (or dutycycle)  
+# $de: unknownmusic0xde byte (or dutycycle)  
 \1: Wave pattern duty setting 1 (0-3)  
 \2: Wave pattern duty setting 2 (0-3)  
 \3: Wave pattern duty setting 3 (0-3)  
@@ -84,7 +84,12 @@ Only used for cries and sound effects.
     10: 50%   ( ____----____----____---- ) (normal)
     11: 75%   ( ______--______--______-- )
   
-# $e5: volume  
+# $e2: unknownmusic0xe2 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e5: volume byte  
 \1: SO2 output level (volume)  (0-7)  
 \2: SO1 output level (volume)  (0-7)  
 * usage:  
@@ -102,7 +107,17 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
   
-# $e9: globaltempo (or addtempo)  
+# $e7: unknownmusic0xe7 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e8: unknownmusic0xe8 byte  
+  
+Parameter is saved into the channel structure, but never used again.  
+The command is also never used by any song or sound effect.  
+  
+# $e9: globaltempo word (or addtempo)  
 \1: signed 16bit-number (-2^8 - (2^8-1))  
 * usage:  
   * addtempo 20  
@@ -110,7 +125,7 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
   
 Sets global tempo to current channel tempo +- parameter.  
   
-# $fc: jumpchannel  
+# $fc: jumpchannel word  
 \1: 16bit-pointer  
 * usage:  
   * jumpchannel Label  
