@@ -34,6 +34,35 @@ parameter is directly written in hardware register NRX2 of the corresponding cha
     * Bit 3   - Envelope Direction (0=Decrease, 1=Increase)  
     * Bit 2-0 - Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
     Length of 1 step = n*(1/64) seconds  
+  
+# $dd: soundinput (or sweep)  
+\1: Sweep Time (0-7)  
+\2: Sweep Direction (0=Increase, 1=Decrease)  
+\3: Number of sweep shift (n: 0-7)
+* usage:  
+  
+Loads Parameter into 'SoundInput'  
+Sets 3rd Bit in ChannelXNoteFlags  
+which later loads 'SoundInput' into NR10  
+  
+    FF10 - NR10 - Channel 1 Sweep register (R/W)
+    * Bit 6-4 - Sweep Time
+    * Bit 3   - Sweep Increase/Decrease
+      * 0: Addition    (frequency increases)
+      * 1: Subtraction (frequency decreases)
+    * Bit 2-0 - Number of sweep shift (n: 0-7)
+    Sweep Time:
+    * 000: sweep off - no freq change
+    * 001: 7.8 ms  (1/128Hz)
+    * 010: 15.6 ms (2/128Hz)
+    * 011: 23.4 ms (3/128Hz)
+    * 100: 31.3 ms (4/128Hz)
+    * 101: 39.1 ms (5/128Hz)
+    * 110: 46.9 ms (6/128Hz)
+    * 111: 54.7 ms (7/128Hz)
+    The change of frequency (NR13,NR14) at each shift is calculated by
+    the following formula where X(0) is initial freq & X(t-1) is last freq:
+    X(t) = X(t-1) +/- X(t-1)/2^n
 
 # $e5: volume  
 \1: SO2 output level (volume)  (0-7)  
