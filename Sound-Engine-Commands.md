@@ -20,9 +20,12 @@ Sets the tempo of all channels to the chosen value
 \2: Envelope Direction (0=Decrease, 1=Increase)  
 \3: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
 * usage:  
-  * volume $a, $0, $7 ; following notes start with volume=$a and slowly fade out  
-  * volume $2, $1, $4 ; following notes start with volume=$2 and get louder a bit faster than in the previous example  
-  * volume $a, $0, $0 ; following notes have volume=$a without fading  
+  * volume $a, $0, $7
+    * following notes start with volume=$a and slowly fade out  
+  * volume $2, $1, $4
+    * following notes start with volume=$2 and get louder a bit faster than in the previous example  
+  * volume $a, $0, $0
+    * following notes have volume=$a without fading  
   
 parameter is directly written in hardware register NRX2 of the corresponding channel  
   
