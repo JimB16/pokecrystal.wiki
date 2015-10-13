@@ -1,6 +1,20 @@
 This site should/will describe all commands that are used by the Sound Engine of Pokemon Crystal (and in the future Pokemon Red). This is the result of revising the Code for the Sound Engine. While I'm working on it the name of the commands and their number of parametes may not match with the macros currently used in Pokecrystal.  
 It should also be a place to suggest some good names for the commands (which stand in the headline of the commands).
-
+  
+# $d0 - $d7: octave  
+\1: number of the chosen octave (1-8)  
+* usage:  
+  * octave 2  
+  
+Sets the octave for the folloing notes  
+  
+# $da: tempo  
+\1: number (0 - (2^16-1))  
+* usage:  
+  * tempo 140  
+  
+Sets the tempo of all channels to the chosen value  
+  
 # $dc: intensity (or volenvelope)  
 \1: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \2: Envelope Direction (0=Decrease, 1=Increase)  
@@ -35,3 +49,26 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     The Vin signal is received from the game cartridge bus, allowing external hardware  
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
+  
+# $e9: globaltempo  
+\1: signed 16bit-number (-2^8 - (2^8-1))  
+* usage:  
+  * globaltempo 20  
+  * globaltempo -30  
+  
+Sets global tempo to current channel tempo +- parameter.  
+  
+# $fc: jumpchannel  
+\1: 16bit-pointer  
+* usage:  
+  * jumpchannel Label  
+  
+The engine of the channel jumps to the given adress. MusicAdress of the corresponding channel is set to the paramter.  
+  
+# $ff: endchannel  
+* usage:  
+  * endchannel  
+  
+Command ends the music stream.  
+When this command is encountered with subroutine flag set, we return to caller of the subroutine.  
+  
