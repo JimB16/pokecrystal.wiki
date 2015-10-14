@@ -39,7 +39,7 @@ This forces all notes up by the starting pitch and octave.
   
 Sets the tempo of all channels to the chosen value  
   
-# $db: dutycycle byte  
+# $db: dutycycle byte (or setwaveduty)  
 \1: Wave pattern duty setting (0-3)  
 * usage:  
   * dutycycle 2  
