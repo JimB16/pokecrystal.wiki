@@ -100,6 +100,7 @@ which later loads 'SoundInput' into NR10
 \2: Wave pattern duty setting 2 (0-3)  
 \3: Wave pattern duty setting 3 (0-3)  
 \4: Wave pattern duty setting 4 (0-3)  
+db $de, (\1) | (\2 << 2) | (\3 << 4) | (\4 << 6)
 * usage:  
   * dutycycle 0, 1, 2, 3  
   
@@ -114,6 +115,14 @@ Only used for cries and sound effects.
     01: 25%   ( __------__------__------ )
     10: 50%   ( ____----____----____---- ) (normal)
     11: 75%   ( ______--______--______-- )
+  
+# $e0: unknownmusic0xe0 byte byte (or pitchbend)  
+\1:  
+\2:
+\3:
+db $e0, \1, (\2 << 0) | (\3 << 4)  
+* usage:  
+  * unknownmusic0xe0 0, 1, 2  
   
 # $e2: unknownmusic0xe2 byte  
   
