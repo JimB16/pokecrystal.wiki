@@ -23,12 +23,28 @@ Sets the octave for the folloing notes
   
 Sets the note length and (if we're not in channel 4) the volume envelope setting (see the command 'volenvelope') for the following notes.  
   
+# $d9: forceoctave byte (or setabsnote)  
+\1: octave (0 - 15)  
+\2: pitch (0 - 15)  
+* usage:  
+  * setabsnote 2, 0  
+  
+Sets an absolute starting octave and pitch for all notes.  
+This forces all notes up by the starting pitch and octave.  
+  
 # $da: tempo word  
 \1: number (0 - (2^16-1))  
 * usage:  
   * tempo 140  
   
 Sets the tempo of all channels to the chosen value  
+  
+# $db: dutycycle byte  
+\1: Wave pattern duty setting (0-3)  
+* usage:  
+  * dutycycle 2  
+  
+Sets the Wave pattern duty of the channel in register NRX1 (Bits 6-7).  
   
 # $dc: intensity byte (or volenvelope)  
 \1: Initial Volume of envelope (0-0Fh) (0=No Sound)  
@@ -79,7 +95,7 @@ which later loads 'SoundInput' into NR10
     the following formula where X(0) is initial freq & X(t-1) is last freq:  
     X(t) = X(t-1) +/- X(t-1)/2^n  
   
-# $de: unknownmusic0xde byte (or dutycycle)  
+# $de: unknownmusic0xde byte (or dutycycle, or wavepatterndutycycle)  
 \1: Wave pattern duty setting 1 (0-3)  
 \2: Wave pattern duty setting 2 (0-3)  
 \3: Wave pattern duty setting 3 (0-3)  
