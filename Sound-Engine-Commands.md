@@ -114,7 +114,7 @@ db $de, (\1) | (\2 << 2) | (\3 << 4) | (\4 << 6)
   
 Rotates through 4 Settings of Wave Duty every frame.  
 Begins with Bits 0-1, then 2-3, 4-5, 6-7.
-Only used for cries and sound effects.
+Only used for cries and sound effects.  
   
     FF11 - NR11 - Channel 1 Sound length/Wave pattern duty (R/W)
     * Bit 7-6 - Wave Pattern Duty (Read/Write)
@@ -131,6 +131,13 @@ Only used for cries and sound effects.
 db $e0, \1, (\2 << 0) | (\3 << 4)  
 * usage:  
   * unknownmusic0xe0 0, 1, 2  
+  
+# $e1: vibrato byte byte  
+\1: vibrato delay (in frames)  
+\2: extent  
+\3: rate (# frames per cycle)  
+db $e1, \1, (\2 << 4) | \3  
+* usage:  
   
 # $e2: unknownmusic0xe2 byte  
   
