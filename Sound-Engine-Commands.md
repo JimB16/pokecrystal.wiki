@@ -183,6 +183,15 @@ dw (\1)
   
 Sets global tempo to current channel tempo +- parameter.  
   
+# $ee: unknownmusic0xee word (or conditionaljump)  
+\1: 16bit-pointer  
+db $ee  
+dw (\1)   
+* usage:  
+  * unknownmusic0xee Label
+  
+The command checks a byte that corresponds to the channel and decides to jump or not, but the byte that gets checked is never set.
+  
 # $fc: jumpchannel word  
 \1: 16bit-pointer  
 db $fc  
