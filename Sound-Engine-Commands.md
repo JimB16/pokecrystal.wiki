@@ -125,10 +125,10 @@ Only used for cries and sound effects.
     11: 75%   ( ______--______--______-- )
   
 # $e0: unknownmusic0xe0 byte byte (or pitchbend)  
-\1:  
-\2:  
-\3:  
-db $e0, \1, (\2 << 0) | (\3 << 4)  
+\1: duration of the pitch  
+\2: octave  
+\3: pitch  
+db $e0, \1, (\2 << 4) | (\3 << 0)  
 * usage:  
   * unknownmusic0xe0 0, 1, 2  
   
