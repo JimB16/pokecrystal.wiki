@@ -163,6 +163,18 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
   
+# $e6: tone word (setpitchoffset)  
+\1: 11bit frequency  
+db $e6  
+dw (\1)   
+* usage:  
+  * tone 0  
+  
+The frequency gets added to the intern NRX3 and NRX4 register of the corresponding channel, so that every note gets shifted by the frequency that is set with this command.  
+The frequency is calculated with following formula.  
+  
+    Frequency = 131072/(2048-x) Hz
+  
 # $e7: unknownmusic0xe7 byte  
   
 Parameter is saved into the channel structure, but never used again.  
