@@ -144,6 +144,24 @@ db $e1, \1, (\2 << 4) | \3
 Parameter is saved into the channel structure, but never used again.  
 The command is also never used by any song or sound effect.  
   
+# $e4: panning byte  
+\1:  
+db $e4, (\1)  
+* usage:  
+  * panning $f0  
+  
+The parameter acts like a BitMask for register NR51.  
+  
+    FF25 - NR51 - Selection of Sound output terminal (R/W)
+    Bit 7 - Output sound 4 to SO2 terminal
+    Bit 6 - Output sound 3 to SO2 terminal
+    Bit 5 - Output sound 2 to SO2 terminal
+    Bit 4 - Output sound 1 to SO2 terminal
+    Bit 3 - Output sound 4 to SO1 terminal
+    Bit 2 - Output sound 3 to SO1 terminal
+    Bit 1 - Output sound 2 to SO1 terminal
+    Bit 0 - Output sound 1 to SO1 terminal
+  
 # $e5: volume byte  
 \1: SO2 output level (volume)  (0-7)  
 \2: SO1 output level (volume)  (0-7)  
@@ -202,7 +220,15 @@ dw (\1)
 * usage:  
   * unknownmusic0xee Label
   
-The command checks a byte that corresponds to the channel and decides to jump or not, but the byte that gets checked is never set.
+The command checks a byte that corresponds to the channel and decides to jump or not, but the byte that gets checked is never set.  
+  
+# $ef: stereopanning byte  
+\1:  
+db $ef, (\1)  
+* usage:  
+  * stereopanning $f0  
+  
+The command is only executed if stereo is activated in the options and then it acts the same as Cmd $e4.  
   
 # $fc: jumpchannel word  
 \1: 16bit-pointer  
