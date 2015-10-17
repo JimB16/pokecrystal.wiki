@@ -144,6 +144,16 @@ db $e1, \1, (\2 << 4) | \3
 Parameter is saved into the channel structure, but never used again.  
 The command is also never used by any song or sound effect.  
   
+# $e3: togglenoise byte (or setdrumkit)  
+\1:  
+db $e3, (\1)  
+* usage:  
+  * togglenoise $05  
+  
+The command is used for channel 4 to set the drumkit and with it the available drumsounds.  
+If noise sampling is off (is the initial state) then it gets turned on, if noise sampling is on it gets turned off and no drumkit is set.  
+The Cmd is only used once per song in PokeCrystal so it's only used to set the drumkit.  
+  
 # $e4: panning byte  
 \1:  
 db $e4, (\1)  
@@ -230,6 +240,40 @@ db $ef, (\1)
   
 The command is only executed if stereo is activated in the options and then it acts the same as Cmd $e4.  
   
+# $f0: sfxtogglenoise byte (or setsfxdrumkit)  
+\1:  
+db $f0, (\1)  
+* usage:  
+  * sfxtogglenoise $05  
+  
+Does the same as Cmd $e3 just for the SFX Channel.  
+  
+# $f1 - $f8:  
+  
+Commands don't do anything.
+  
+# $f9: unknownmusic0xf9  
+db $f9  
+  
+Sets a flag which is never used.  
+  
+# $fa: setcondition byte  
+\1: condition  
+db $fa, \1  
+* usage:  
+  * setcondition condition  
+  
+Sets the condition read by Cmd $fb.
+  
+# $fb: jumpif byte byte  
+\1: condition  
+\2: address  
+db $fb, \1, \2  
+* usage:  
+  * jumpif condition Label  
+  
+Reads and Compares the condition set by Cmd $fa. If it's equa to the condition in this Cmd the jump is executed.  
+  
 # $fc: jumpchannel word  
 \1: 16bit-pointer  
 db $fc  
@@ -238,6 +282,19 @@ dw (\1)
   * jumpchannel Label  
   
 The engine of the channel jumps to the given adress. MusicAdress of the corresponding channel is set to the paramter.  
+  
+# $fd: loopchannel byte word  
+\1: count (0:infinite)  
+\2: address  
+db $fd, \1  
+dw (\2)  
+* usage:  
+  * loopchannel 1, Label  
+  
+# $fe: callchannel word  
+\1: address  
+db $fe  
+dw (\1)  
   
 # $ff: endchannel  
 * usage:  
