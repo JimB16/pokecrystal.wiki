@@ -10,7 +10,7 @@ db $d8 - (\1)
 Sets the octave for the folloing notes  
   
 # $d8: notetype byte (byte)  
-\1: Note length  
+\1: Note length (# frames per 16th note, shouldn't be greater than 16)  
 \2: Initial Volume of envelope (0-0Fh) (0=No Sound)  
 \3: Envelope Direction (0=Decrease, 1=Increase)  
 \4: Number of envelope sweep (n: 0-7) (If zero, stop envelope operation.)  
@@ -24,6 +24,7 @@ db $d8, (\1), (\2 << 4) | (\3 << 3) | (\4)
     * following notes have length $a (channel 4 has no volume envelope setting)
   
 Sets the note length and (if we're not in channel 4) the volume envelope setting (see the command 'volenvelope') for the following notes.  
+The note length shouldn't be greater than 16, because it gets multiplied with the note duration (which is set with the note command, i.e. C_, 12) and of the result only the lower 8-Bits are taken into further calculation.  
   
 # $d9: forceoctave byte (or setabsnote)  
 \1: octave (0 - 15)  
@@ -36,13 +37,26 @@ Sets an absolute starting octave and pitch for all notes.
 This forces all notes up by the starting pitch and octave.  
   
 # $da: tempo word  
-\1: number (0 - (2^16-1))  
+\1: 8.8 fixed point number (with 8bit fractional part) (higher value = slower tempo)  
 db $da  
 dw (\1)  
 * usage:  
   * tempo 140  
   
-Sets the tempo of all channels to the chosen value  
+Sets the tempo of all channels to the chosen value.  
+The audio engine initialise this with $100.  
+  
+Corresponds to bpm (beats per minute):  
+You also have to set the note length with the Cmd 'notetype', which corresponds to 'Ticks/Row'.  
+240 beats per minute  
+3600 frames per minute / (6 tickets per row * 4 row per beat) / 240 bpm = 0.625 frames per tick  
+0.625 frames per tick * 256 = 160  (this step is to convert to a fixed point value)
+-------  
+  
+170 beats per minute  
+3600 frames per minute / (6 tickets per row * 4 rows per beat) / 170 bpm = 0.882 frames per tick  
+0.882 frames per tick * 256 = ~226
+-------  
   
 # $db: dutycycle byte (or setwaveduty)  
 \1: Wave pattern duty setting (0-3)  
