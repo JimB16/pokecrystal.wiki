@@ -51,12 +51,10 @@ You also have to set the note length with the Cmd 'notetype', which corresponds 
 240 beats per minute  
 3600 frames per minute / (6 tickets per row * 4 row per beat) / 240 bpm = 0.625 frames per tick  
 0.625 frames per tick * 256 = 160  (this step is to convert to a fixed point value)
--------  
   
 170 beats per minute  
 3600 frames per minute / (6 tickets per row * 4 rows per beat) / 170 bpm = 0.882 frames per tick  
 0.882 frames per tick * 256 = ~226
--------  
   
 # $db: dutycycle byte (or setwaveduty)  
 \1: Wave pattern duty setting (0-3)  
