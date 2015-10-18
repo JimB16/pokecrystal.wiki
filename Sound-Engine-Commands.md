@@ -48,13 +48,15 @@ The audio engine initialise this with $100.
   
 Corresponds to bpm (beats per minute):  
 You also have to set the note length with the Cmd 'notetype', which corresponds to 'Ticks/Row'.  
-* 240 beats per minute  
+* **240 beats per minute**  
   3600 frames per minute / (6 tickets per row * 4 row per beat) / 240 bpm = 0.625 frames per tick  
-  0.625 frames per tick * 256 = 160  (this step is to convert to a fixed point value)
+  0.625 frames per tick * 256 = 160 (this step is to convert to a fixed point value)  
+  240 bpm = tempo 160  
   
-* 170 beats per minute  
+* **170 beats per minute**  
   3600 frames per minute / (6 tickets per row * 4 rows per beat) / 170 bpm = 0.882 frames per tick  
-  0.882 frames per tick * 256 = ~226
+  0.882 frames per tick * 256 = ~226  
+  170 bpm = tempo 226  
   
 # $db: dutycycle byte (or setwaveduty)  
 \1: Wave pattern duty setting (0-3)  
