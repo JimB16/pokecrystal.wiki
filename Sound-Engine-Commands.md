@@ -158,14 +158,14 @@ db $e1, \1, (\2 << 4) | \3
 Parameter is saved into the channel structure, but never used again.  
 The command is also never used by any song or sound effect.  
   
-# $e3: togglenoise byte (or setdrumkit)  
+# $e3: togglenoise byte (or drumkittoggle)  
 \1:  
 db $e3, (\1)  
 * usage:  
   * togglenoise $05  
   
 The command is used for channel 4 to set the drumkit and with it the available drumsounds.  
-If noise sampling is off (is the initial state) then it gets turned on, if noise sampling is on it gets turned off and no drumkit is set.  
+If noise sampling is off (the initial state) then it gets turned on, if noise sampling is on it gets turned off and no drumkit is set.  
 The Cmd is only used once per song in PokeCrystal so it's only used to set the drumkit.  
   
 # $e4: panning byte  
@@ -254,11 +254,11 @@ db $ef, (\1)
   
 The command is only executed if stereo is activated in the options and then it acts the same as Cmd $e4.  
   
-# $f0: sfxtogglenoise byte (or setsfxdrumkit)  
+# $f0: sfxtogglenoise byte (or sfxdrumkittoggle)  
 \1:  
 db $f0, (\1)  
 * usage:  
-  * sfxtogglenoise $05  
+  * sfxtogglenoise $4  
   
 Does the same as Cmd $e3 just for the SFX Channel.  
   
