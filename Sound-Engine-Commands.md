@@ -26,7 +26,7 @@ db $d8, (\1), (\2 << 4) | (\3 << 3) | (\4)
 Sets the note length and (if we're not in channel 4) the volume envelope setting (see the command 'volenvelope') for the following notes.  
 The note length shouldn't be greater than 16, because it gets multiplied with the note duration (which is set with the note command, i.e. C_, 12) and of the result only the lower 8-Bits are taken into further calculation.  
   
-# $d9: forceoctave byte (or setabsnote)  
+# $d9: forceoctave byte (or setabsnote, transpose, key)  
 \1: octave (0 - 15)  
 \2: pitch (0 - 15)  
 db $d9, (\1 << 4) | (\2)  
