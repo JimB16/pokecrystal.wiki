@@ -58,7 +58,7 @@ You also have to set the note length with the Cmd 'notetype', which corresponds 
   0.882 frames per tick * 256 = ~226  
   170 bpm = tempo 226  
   
-# $db: dutycycle byte (or setwaveduty)  
+# $db: dutycycle byte (or waveduty)  
 \1: Wave pattern duty setting (0-3)  
 db $db, (\1)  
 * usage:  
@@ -205,7 +205,7 @@ parameter is directly written in hardware register [NR50](http://bgb.bircd.org/p
     in the cartridge to supply a fifth sound channel, additionally to the gameboys  
     internal four channels. As far as I know this feature isn't used by any existing games.  
   
-# $e6: tone word (setpitchoffset)  
+# $e6: tone word (pitchoffset)  
 \1: 11bit frequency  
 db $e6  
 dw (\1)   
@@ -271,11 +271,11 @@ db $f9
   
 Sets a flag which is never used.  
   
-# $fa: setcondition byte  
-\1: condition  
+# $fa: condition byte  
+\1: conditionbyte  
 db $fa, \1  
 * usage:  
-  * setcondition condition  
+  * condition conditionbyte  
   
 Sets the condition read by Cmd $fb.
   
